@@ -17,6 +17,6 @@ RUN npm ci --omit=dev
 COPY --from=build /app/apps/api/dist ./apps/api/dist
 CMD ["npm", "run", "start", "--workspace", "@wear-flow/api"]
 
-FROM nginx:1.27-alpine AS web
+FROM nginx:1.31-alpine AS web
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
