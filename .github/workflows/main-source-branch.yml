@@ -1,0 +1,24 @@
+name: Main source branch
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  require-develop:
+    name: require-develop
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only accept pull requests from develop
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ] || [ "$HEAD_REPO" != "$BASE_REPO" ]; then
+            echo "Pull requests into main must come from this repository's develop branch (got $HEAD_REPO:$HEAD_REF)."
+            exit 1
+          fi

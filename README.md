@@ -82,6 +82,20 @@ once with `npm run build`, then use `npm run dev:api` and `npm run dev:web` in
 separate terminals. Vite proxies `/api` to port 3000. The API watch command runs
 the compiled output; rebuild after changing its TypeScript source.
 
+## Branching (Gitflow) and CI
+
+- `main` holds released code. It only accepts pull requests from `develop`,
+  enforced by the `require-develop` check and a repository ruleset; direct
+  pushes, force pushes and deletion are blocked.
+- `develop` is the integration branch where all changes are made; force pushes
+  and deletion are blocked.
+- A pull request into `main` can only merge when `require-develop`, `checks`
+  (audit, typecheck, build, unit and component tests) and `stack-tests` (API
+  integration and Playwright end-to-end tests against the Compose stack) pass.
+- Dependabot opens weekly update PRs against `develop` for npm, Docker and
+  GitHub Actions; security alerts and security updates are enabled.
+- Commits follow Conventional Commits and are written in English.
+
 ## Planned capabilities
 
 The store will include a catalog and admin panel, a distributed checkout saga,
