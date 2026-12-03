@@ -22,7 +22,7 @@ class AppModule {}
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.useBodyParser('raw', { type: 'image/*', limit: MAX_IMAGE_BYTES });
-  app.use('/api/admin/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: 'draft-7', legacyHeaders: false }));
+  app.use('/api/admin/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: Number(process.env.LOGIN_RATE_LIMIT ?? 10), standardHeaders: 'draft-7', legacyHeaders: false }));
   app.setGlobalPrefix('api');
   app.enableShutdownHooks();
   await app.listen(3000, '0.0.0.0');

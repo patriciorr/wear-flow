@@ -18,6 +18,7 @@ services:
       ADMIN_USERNAME: ${ADMIN_USERNAME:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       COOKIE_SECURE: "false"
+      LOGIN_RATE_LIMIT: ${LOGIN_RATE_LIMIT:-10}
       S3_ENDPOINT: http://localstack:4566
       S3_BUCKET: wearflow-images
       AWS_REGION: eu-west-1
